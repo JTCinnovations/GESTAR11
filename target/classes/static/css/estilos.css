@@ -1,0 +1,343 @@
+:root { /* Contenedor de variables globales para facilitar cambios de tema y colores corporativos */
+    --text-primary: #c9d1d9;
+    --bg-main: #3f4041; /* Color de fondo principal (gris oscuro) */
+    --bg-card: #000000; /* Color de fondo para las tarjetas de contenido (negro puro) */
+    --bg-input: #3a3e3e; /* Color de fondo para campos de entrada e inputs */
+    --accent: #00d0ff; /* Color de acento celeste para elementos interactivos y destacados */
+    --radius-modern: 20px; /* Radio de redondeo uniforme para un diseño moderno */
+} /* Cierre de bloque de variables raíz */
+
+body.dark-mode { /* Estilos aplicados al cuerpo del documento en modo oscuro */
+    background-color: var(--bg-main); /* Aplica el color gris oscuro al fondo de la página */
+    color: #c9d1d9; /* Color de texto suave para reducir la fatiga visual */
+    font-family: 'Inter', system-ui, sans-serif; /* Fuente tipográfica moderna y legible */
+    display: flex; /* Activa el modelo de caja flexible para el cuerpo */
+    flex-direction: column; /* Alinea los hijos del body (nav, main, footer) verticalmente */
+    min-height: 100vh; /* Asegura que la página ocupe al menos el 100% del alto de la pantalla */
+    margin: 0; /* Elimina márgenes externos por defecto del navegador */
+}
+
+.modern-round { border-radius: var(--radius-modern) !important; } /* Clase utilitaria para forzar bordes redondeados */
+
+.task-completed strong { /* Estilo específico para títulos de tareas marcadas como terminadas */
+    color: #3fb950 !important; /* Cambia el color del nombre de la tarea a verde éxito */
+    text-decoration: none; /* Mantiene el texto limpio sin tachados para mayor legibilidad */
+} /* Cierre de estilo tarea completada */
+
+.edit-btn:disabled { /* Comportamiento visual del botón editar cuando está bloqueado */
+    opacity: 0.7 !important; /* Reduce la opacidad para indicar inactividad */
+    cursor: not-allowed; /* Cambia el puntero al icono de prohibido */
+    color: #a5adb8 !important; /* Cambia el color a un gris apagado */
+} /* Cierre de estilo botón deshabilitado */
+
+.form-label i { color: #ffffff; margin-right: 6px; } /* Estiliza los iconos dentro de etiquetas de formulario */
+.text-info { color: var(--accent) !important; } /* Sobrescribe clases de texto informativo con el color celeste acento */
+
+.card { /* Estilo base para todos los contenedores tipo tarjeta */
+    background-color: var(--bg-card); /* Fondo negro para resaltar sobre el fondo gris */
+    border: 1px solid #30363d; /* Borde sutil para definir los límites de la tarjeta */
+} /* Cierre de card */
+
+.bg-dashboard { background-color: rgba(0,0,0,0.3); } /* Aplica un fondo semi-transparente para la zona de métricas */
+
+.form-label { /* Estilos para los textos descriptivos de los inputs */
+    font-size: 0.75rem; /* Tamaño de fuente reducido para un look minimalista */
+    font-weight: 700; /* Texto en negrita para jerarquía visual */
+    color: var(--accent); /* Color celeste para guiar la vista del usuario */
+    text-transform: uppercase; /* Convierte etiquetas a mayúsculas para estilo profesional */
+} /* Cierre de label */
+
+.form-control, .form-select { /* Estilos comunes para entradas de texto y listas desplegables */
+    background-color: var(--bg-input); /* Fondo gris específico para inputs */
+    border: 1px solid #656c75; /* Borde gris medio para visibilidad */
+    color: #ffffff !important; /* Texto en color blanco puro */
+    border-radius: 12px; /* Redondeo de bordes para suavizar la interfaz */
+    padding: 10px 15px; /* Espaciado interno para mejorar la experiencia de escritura */
+} /* Cierre de controles de formulario */
+
+.form-control:focus, .form-select:focus { /* Efectos visuales cuando el usuario hace click en un campo */
+    background-color: var(--bg-input); /* Mantiene el fondo oscuro */
+    border-color: var(--accent); /* Cambia el borde al color celeste acento */
+    box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.1); /* Brillo celeste suave exterior para foco */
+} /* Cierre de estados focus */
+
+::-webkit-calendar-picker-indicator { filter: invert(1); cursor: pointer; } /* Invierte el color de los iconos de calendario/hora a blanco */
+
+.dropdown-menu-dark { /* Estilo para el menú desplegable de estados de tarea */
+    background-color: #21262d; /* Fondo negro azulado profundo */
+    border: 1px solid var(--accent); /* Borde celeste resaltante */
+    border-radius: 12px; /* Redondeo de las esquinas del menú */
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5); /* Sombra pesada para dar efecto de profundidad */
+    z-index: 9999 !important; /* Asegura que el menú siempre aparezca por encima de la tabla */
+} /* Cierre de dropdown menu */
+
+.status-trigger { /* Estilo para la flecha indicadora de estados en la tabla */
+    cursor: pointer; /* Cambia el cursor a mano para indicar interacción */
+    color: var(--accent); /* Color celeste acorde al diseño */
+    margin-left: 8px; /* Separación respecto al texto del estado */
+    transition: 0.2s ease; /* Transición suave para efectos de hover */
+} /* Cierre de status trigger */
+
+.status-trigger:hover { transform: scale(1.2); } /* Aumenta ligeramente el tamaño al pasar el mouse */
+
+.table { --bs-table-bg: transparent; vertical-align: middle; } /* Hace el fondo de tabla transparente y alinea texto al centro vertical */
+.table-hover tbody tr:hover { background-color: rgba(255,255,255,0.03); } /* Brillo muy tenue al pasar sobre una fila de datos */
+
+.btn-info { background-color: var(--accent); border: none; } /* Botón informativo con el color de acento y sin borde */
+.btn-info:hover { background-color: #388bfd; } /* Color azul más saturado al pasar el mouse sobre botones */
+
+.prio-Alta { border-left: 5px solid #f85149 !important; } /* Indicador visual de color rojo para tareas de alta prioridad */
+.prio-Media { border-left: 5px solid #d29922 !important; } /* Indicador visual de color amarillo para tareas de prioridad media */
+.prio-Baja { border-left: 5px solid #3fb950 !important; } /* Indicador visual de color verde para tareas de prioridad baja */
+
+.modal-content { /* Contenedor principal de las ventanas emergentes (Modales) */
+    background-color: #3f4143 !important; /* Fondo gris oscuro consistente con el tema */
+    border: 1px solid #30363d !important; /* Borde fino para definición */
+    border-radius: 20px !important; /* Bordes muy redondeados para coincidir con las tarjetas */
+    color: #ffffff !important; /* Asegura que el texto sea siempre blanco */
+    box-shadow: 0 10px 40px rgba(1, 3, 65, 0.6) !important; /* Sombra profunda para destacar el modal sobre la página */
+} /* Cierre de contenido modal */
+
+.modal-header { /* Encabezado de la ventana modal */
+    border-bottom: 1px solid #8a9097 !important; /* Línea divisoria gris */
+    background-color: rgba(54, 50, 59, 0.1); /* Sutil oscurecimiento del encabezado */
+    border-top-left-radius: 20px; /* Redondeo superior izquierdo coincidente */
+    border-top-right-radius: 20px; /* Redondeo superior derecho coincidente */
+} /* Cierre de header modal */
+
+.modal-footer { border-top: 1px solid #30363d !important; } /* Línea superior decorativa en el pie de los modales */
+
+.modal .form-control, .modal .form-select { /* Estilo específico para inputs dentro de modales */
+    background-color: #0d1117 !important; /* Fondo negro profundo para contrastar con el modal gris */
+    border: 1px solid #30363d !important; /* Borde discreto */
+    color: #ffffff !important; /* Texto blanco para lectura clara */
+} /* Cierre de inputs en modal */
+
+.btn-close-white { filter: invert(1) grayscale(100%) brightness(200%); } /* Ajuste técnico para forzar que el botón X de cerrar sea blanco */
+
+::placeholder { color: #ffffff !important; opacity: 0.7 !important; } /* Estilo del texto de sugerencia dentro de los inputs */
+
+.form-select { /* Estilización de la flecha de las listas desplegables */
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%2338bdf8' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e") !important; /* Flecha personalizada color celeste */
+    background-size: 12px; /* Tamaño reducido de la flecha */
+    background-position: right 10px center; /* Posición alineada a la derecha del select */
+    background-repeat: no-repeat; /* Evita la repetición del icono */
+} /* Cierre de flecha select */
+
+select option { background-color: var(--bg-card); color: var(--text-primary); } /* Fondo negro para las opciones dentro de los select */
+
+main, .flex-grow-1 { flex: 1 0 auto; } /* Asegura que el contenido central se expanda para empujar el footer hacia abajo */
+
+.footer-modern { /* Estilos para el pie de página */
+    background-color: #161b22 !important; /* Fondo negro sólido para cerrar visualmente la página */
+    border-top: 1px solid #30363d; /* Línea superior fina para separación */
+    width: 100%; /* Ocupa el ancho completo horizontal */
+    flex-shrink: 0; /* Impide que el footer se achique si el contenido de arriba crece */
+    position: relative; /* Mantiene el posicionamiento relativo estándar */
+    margin-bottom: 0 !important; /* Elimina márgenes inferiores residuales */
+} /* Cierre de footer */
+
+.social-icon { /* Estilo para los botones redondos de redes sociales */
+    width: 38px; /* Ancho circular fijo */
+    height: 38px; /* Alto circular fijo */
+    background-color: #0d1117; /* Fondo negro profundo */
+    color: #58a6ff; /* Color de icono azul claro */
+    display: inline-flex; /* Activa flex para centrar el icono interno */
+    align-items: center; /* Centrado vertical del icono */
+    justify-content: center; /* Centrado horizontal del icono */
+    border-radius: 10px; /* Bordes ligeramente redondeados (cuadrado suave) */
+    margin-left: 8px; /* Separación entre iconos adyacentes */
+    border: 1px solid #30363d; /* Borde para dar definición al botón */
+    transition: 0.3s; /* Transición suave para el cambio de color */
+    text-decoration: none; /* Elimina subrayado automático de enlaces */
+} /* Cierre de icono social */
+
+.social-icon:hover { background-color: #58a6ff; color: white; } /* Efecto hover: fondo azul y icono blanco */
+
+
+
+/* ── PANTALLA DE LOGIN
+   Usa exactamente las mismas variables y clases del proyecto    */
+
+#loginPage { /* Contenedor raíz que ocupa toda la pantalla antes de ingresar */
+    background-color: var(--bg-main); /* Mismo fondo gris oscuro de la aplicación */
+    min-height: 100vh; /* Pantalla completa verticalmente */
+    display: flex; /* Activa flex para centrar la tarjeta de login */
+    align-items: center; /* Centrado vertical */
+    justify-content: center; /* Centrado horizontal */
+} /* Cierre loginPage */
+
+#loginPage .card { /* Tarjeta del login — hereda .card original (fondo negro, borde #30363d) */
+    background-color: var(--bg-card); /* Fondo negro igual que todas las demás cards */
+    border: 1px solid #30363d; /* Mismo borde que el resto del sistema */
+} /* Cierre card login */
+
+/* Pestañas Iniciar Sesión / Crear Cuenta */
+#authTabs .nav-link { /* Cada opción del tab */
+    border-radius: 12px; /* Redondeo igual que los inputs del sistema */
+    color: #c9d1d9; /* Color de texto del body para pestañas inactivas */
+    transition: background-color 0.2s ease, color 0.2s ease; /* Transición consistente con status-trigger */
+    font-size: 0.85rem; /* Texto levemente reducido */
+    font-weight: 600; /* Semibold para jerarquía */
+} /* Cierre nav-link */
+
+#authTabs .nav-link.active { /* Pestaña seleccionada actualmente */
+    background-color: var(--accent); /* Acento celeste — mismo que btn-info y form-label */
+    color: #000000 !important; /* Negro para contraste legible sobre celeste */
+    font-weight: 700; /* Negrita para la pestaña activa */
+} /* Cierre nav-link active */
+
+#authTabs .nav-link:not(.active):hover { /* Hover en pestaña inactiva */
+    background-color: rgba(255,255,255,0.06); /* Brillo tenue igual que table-hover */
+    color: #ffffff; /* Texto blanco al hacer hover */
+} /* Cierre hover pestaña */
+
+/* Grupo de input + botón ojo para campos de contraseña */
+.input-group .form-control { /* Input dentro del grupo password */
+    border-right: none !important; /* Elimina borde derecho para fusionarse con el botón */
+    border-radius: 12px 0 0 12px !important; /* Redondea solo lado izquierdo */
+} /* Cierre input-group form-control */
+
+.input-group .btn-eye { /* Botón del ícono ojo para mostrar/ocultar contraseña */
+    background-color: var(--bg-input); /* Mismo fondo que los inputs: #3a3e3e */
+    border: 1px solid #656c75; /* Mismo borde que .form-control */
+    border-left: none; /* Elimina borde izquierdo para fusionarse con el input */
+    border-radius: 0 12px 12px 0; /* Redondea solo lado derecho */
+    color: var(--accent); /* Ícono en color acento celeste */
+    padding: 10px 14px; /* Espaciado igual que los inputs */
+    cursor: pointer; /* Mano al pasar el cursor */
+    transition: 0.2s ease; /* Transición suave */
+} /* Cierre btn-eye */
+
+.input-group .btn-eye:hover { /* Hover del botón ojo */
+    background-color: rgba(0, 208, 255, 0.1); /* Brillo celeste tenue */
+    color: #ffffff; /* Ícono blanco al hacer hover */
+} /* Cierre btn-eye hover */
+
+.input-group:focus-within .form-control,
+.input-group:focus-within .btn-eye { /* Cuando el grupo tiene foco activo */
+    border-color: var(--accent); /* Borde celeste igual que .form-control:focus */
+} /* Cierre focus-within */
+
+/* Alertas de validación del formulario de auth */
+#loginAlert, #registerAlert { /* Mensajes de error/éxito en los formularios */
+    border-radius: 12px; /* Redondeo consistente con el resto del sistema */
+    font-size: 0.8rem; /* Texto pequeño para no dominar el formulario */
+    border: none; /* Sin borde extra, el color de fondo es suficiente */
+} /* Cierre alertas auth */
+
+/* ── NAVBAR CON MENÚ COMPLETO ────────────────────────────────
+   El navbar ya hereda el borde y colores del proyecto original  */
+
+.navbar { /* Barra de navegación — fondo negro igual que las cards */
+    background-color: var(--bg-card); /* Fondo negro idéntico al original */
+} /* Cierre navbar */
+
+.navbar .nav-link { /* Links individuales del menú principal */
+    font-size: 0.85rem; /* Tamaño reducido para que quepan los 7 ítems */
+    padding: 0.4rem 0.75rem; /* Espaciado compacto pero cómodo */
+    border-radius: 8px; /* Redondeo leve para el efecto de hover */
+    transition: background-color 0.2s ease, color 0.2s ease; /* Misma transición que status-trigger */
+} /* Cierre nav-link navbar */
+
+.navbar .nav-link:hover { /* Hover sobre cualquier link del menú */
+    background-color: rgba(0, 208, 255, 0.08); /* Brillo celeste muy tenue de fondo */
+    color: var(--accent) !important; /* Texto celeste — mismo color de acento del sistema */
+} /* Cierre hover navbar */
+
+.navbar .nav-link.active { /* Link de la sección actualmente activa */
+    color: var(--accent) !important; /* Celeste acento para destacar la página actual */
+} /* Cierre active navbar */
+
+/* Info de usuario logueado en el extremo derecho del navbar */
+#navUserName { /* Nombre y cargo del usuario autenticado */
+    font-size: 0.8rem; /* Texto pequeño para no competir con los links */
+    color: #c9d1d9; /* Color suave del body */
+} /* Cierre navUserName */
+
+/* Botón cerrar sesión */
+.navbar .btn-outline-danger { /* Botón de logout */
+    border-color: #ff726a; /* Rojo consistente con prio-Alta */
+    color: #ff726a; /* Texto rojo */
+    font-size: 0.8rem; /* Compacto como el texto del usuario */
+    transition: background-color 0.2s ease, color 0.2s ease; /* Transición suave */
+} /* Cierre btn-outline-danger */
+
+.navbar .btn-outline-danger:hover { /* Hover del botón logout */
+    background-color: #ff544b; /* Rellena de rojo al hacer hover */
+    color: #ffffff; /* Texto blanco sobre rojo */
+} /* Cierre hover btn logout */
+
+.navbar-toggler { /* Botón hamburguesa en móvil */
+    border-color: #30363d; /* Borde igual que las cards */
+} /* Cierre toggler */
+
+.navbar-toggler:focus { /* Foco del toggler en móvil */
+    box-shadow: 0 0 0 2px rgba(0, 208, 255, 0.3); /* Brillo celeste acento — igual que form-control:focus */
+} /* Cierre toggler focus */
+
+/* Menú desplegado en dispositivos móviles */
+@media (max-width: 991px) { /* Breakpoint tablet/móvil de Bootstrap */
+    .navbar-collapse { /* Contenedor del menú colapsable */
+        background-color: var(--bg-card); /* Fondo negro igual que el navbar */
+        border-top: 1px solid #30363d; /* Separador igual que .card y .footer-modern */
+        padding: 1rem 0.5rem; /* Espaciado interno cómodo */
+        margin-top: 0.5rem; /* Pequeña separación del brand */
+        border-radius: 0 0 16px 16px; /* Redondeo inferior para cerrar el bloque */
+    } /* Cierre navbar-collapse móvil */
+
+    .navbar .d-flex.align-items-center { /* Sección usuario + logout en vista móvil */
+        padding: 0.5rem 0.25rem; /* Espaciado para que no quede pegado */
+        border-top: 1px solid #30363d; /* Separador visual igual que modal-footer */
+        margin-top: 0.5rem; /* Espacio superior */
+        flex-wrap: wrap; /* Permite que se envuelva si el nombre es largo */
+        gap: 0.5rem; /* Espacio entre elementos */
+    } /* Cierre d-flex móvil */
+} /* Cierre media query */
+
+
+
+/* Separador vertical (pantallas grandes) */
+.nav-separator {
+    position: relative;
+   
+}
+
+.nav-separator:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 100%;
+    transform: translateY(-50%);
+    width: 1px;
+    height: 20px;
+
+    background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(255, 255, 255, 0.1),
+    transparent
+);
+}
+
+/* Separador horizontal (pantallas pequeñas) */
+@media (max-width: 991px) {
+    .nav-separator:not(:last-child)::after {
+        background: linear-gradient(
+            to right,
+            transparent,
+            rgba(255, 255, 255, 0.25),
+            transparent
+        );
+
+        top: auto;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        transform: none;
+        width: 100%;
+        height: 1px;
+        
+      
+    }
+}

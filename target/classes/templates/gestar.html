@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestar G11 - UTP</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script th:src="@{/js/funciones.js}"></script>
+</head>
+<body class="dark-mode">
+
+<!-- ===================== LOGIN PAGE ===================== -->
+<div id="loginPage">
+    <div class="login-wrapper d-flex align-items-center justify-content-center min-vh-100">
+        <div class="login-container card p-5 shadow-lg border-0 modern-round" style="width: 100%; max-width: 420px;">
+            <div class="text-center mb-4">
+                <h4 class="fw-bold text-white mb-1">GESTAR <span class="text-info">G11</span></h4>
+                <p class="text-white-50 small">INGENIERÍA DE SISTEMAS - UTP</p>
+                <div class="login-icon mb-3">
+                    <i class="fas fa-user-shield text-info" style="font-size: 2.5rem;"></i>
+                </div>
+            </div>
+
+            <!-- Tab: Iniciar Sesión / Crear Cuenta -->
+            <ul class="nav nav-pills nav-fill mb-4" id="authTabs">
+                <li class="nav-item">
+                    <a class="nav-link active text-white" id="tab-login" href="#" onclick="switchTab('login')">Iniciar Sesión</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white" id="tab-register" href="#" onclick="switchTab('register')">Crear Cuenta</a>
+                </li>
+            </ul>
+
+            <!-- Formulario Login -->
+            <div id="loginForm">
+                <div id="loginAlert" class="alert alert-danger d-none small py-2" role="alert"></div>
+                <div class="mb-3">
+                    <label class="form-label"><i class="fas fa-envelope"></i> Correo Electrónico</label>
+                    <input type="email" id="loginEmail" class="form-control" placeholder="Ingrese su Correo Electrónico" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label"><i class="fas fa-lock"></i> Contraseña</label>
+                    <div class="input-group">
+                        <input type="password" id="loginPassword" class="form-control" placeholder="Contraseña" required>
+                        <button class="btn-eye" type="button" onclick="togglePassword('loginPassword', this)">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <button class="btn btn-info w-100 mt-3 fw-bold text-white rounded-pill py-2" onclick="handleLogin()">
+                    <i class="fas fa-right-to-bracket me-2"></i>INGRESAR
+                </button>
+            </div>
+
+            <!-- Formulario Registro -->
+            <div id="registerForm" class="d-none">
+                <div id="registerAlert" class="alert d-none small py-2" role="alert"></div>
+                <div class="mb-3">
+                    <label class="form-label"><i class="fas fa-user"></i> Nombre completo</label>
+                    <input type="text" id="regName" class="form-control" placeholder="Tu nombre completo" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label"><i class="fas fa-briefcase"></i> Cargo en la empresa</label>
+                    <input type="text" id="regRole" class="form-control" placeholder="Ej: Gerente, Analista..." required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label"><i class="fas fa-envelope"></i> Correo Electrónico</label>
+                    <input type="email" id="regEmail" class="form-control" placeholder="Ingrese su Correo Electrónico" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label"><i class="fas fa-lock"></i> Contraseña</label>
+                    <div class="input-group">
+                        <input type="password" id="regPassword" class="form-control" placeholder="Mínimo 6 caracteres" required>
+                        <button class="btn-eye" type="button" onclick="togglePassword('regPassword', this)">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label"><i class="fas fa-lock"></i> Confirmar contraseña</label>
+                    <input type="password" id="regConfirm" class="form-control" placeholder="Repite la contraseña" required>
+                </div>
+                <button class="btn btn-info w-100 mt-3 fw-bold text-white rounded-pill py-2" onclick="handleRegister()">
+                    <i class="fas fa-user-plus me-2"></i>CREAR CUENTA
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===================== MAIN ===================== -->
+<div id="mainApp" class="d-none">
+
+    <!-- NAV -->
+    <nav class="navbar navbar-expand-lg border-bottom border-secondary mb-4">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#" onclick="reloadHome()">
+                <span class="text-white">GESTAR</span><span class="text-info ms-1">G11</span>
+            </a>
+            <button class="navbar-toggler border-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <i class="fas fa-bars text-white"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-3">
+                    <li class="nav-item nav-separator">
+                        <a class="nav-link text-white fw-semibold active" href="#" onclick="reloadHome()">
+                            <i class="fas fa-house me-1 text-info nav-separator"></i>Inicio
+                        </a>
+                    </li>
+                    <li class="nav-item nav nav-separator">
+                        <a class="nav-link text-white" href="#" onclick="navPlaceholder('Proyectos')">
+                            <i class="fas fa-diagram-project me-1 nav-separator"></i>Proyectos
+                        </a>
+                    </li>
+                    <li class="nav-item nav-separator">
+                        <a class="nav-link text-white" href="#" onclick="navPlaceholder('Equipo')">
+                            <i class="fas fa-users me-1"></i>Equipo
+                        </a>
+                    </li>
+                    <li class="nav-item nav-separator">
+                        <a class="nav-link text-white" href="#" onclick="navPlaceholder('Reportes')">
+                            <i class="fas fa-chart-bar me-1"></i>Reportes
+                        </a>
+                    </li>
+                    <li class="nav-item nav-separator">
+                        <a class="nav-link text-white" href="#" onclick="navPlaceholder('Calendario')">
+                            <i class="fas fa-calendar me-1"></i>Calendario
+                        </a>
+                    </li>
+                    <li class="nav-item nav-separator">
+                        <a class="nav-link text-white" href="#" onclick="navPlaceholder('Configuración')">
+                            <i class="fas fa-gear me-1"></i>Configuración
+                        </a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <span class="text-white-50 small">
+                        <i class="fas fa-user-circle text-info me-1"></i>
+                        <span id="navUserName"></span>
+                    </span>
+                    <button class="btn btn-outline-danger btn-sm rounded-pill px-3" onclick="handleLogout()">
+                        <i class="fas fa-right-from-bracket me-1"></i>Cerrar Sesión
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <div class="container pb-5">
+        <div class="row g-4">
+
+            <!-- TARJETA DE REGISTRO -->
+            <div class="col-lg-4">
+                <div class="card p-4 shadow-lg border-0 modern-round">
+                    <h6 class="text-white mb-4 fw-bold text-uppercase">
+                        <i class="fas fa-circle-plus me-2"></i>Registro de Tareas
+                    </h6>
+                    <form id="taskForm">
+                        <div class="mb-3">
+                            <label class="form-label"><i class="fas fa-file-signature"></i> Nombre de la Tarea</label>
+                            <input type="text" id="taskTitle" class="form-control" placeholder="Nombre de la tarea" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label"><i class="fas fa-triangle-exclamation"></i> Prioridad</label>
+                            <select id="taskPriority" class="form-select">
+                                <option value="Alta">Alta</option>
+                                <option value="Media" selected>Media</option>
+                                <option value="Baja">Baja</option>
+                            </select>
+                        </div>
+                        <div class="row g-2 mb-3">
+                            <div class="col-7">
+                                <label class="form-label"><i class="fas fa-calendar-alt"></i> Fecha</label>
+                                <input type="date" id="taskDate" class="form-control" required>
+                            </div>
+                            <div class="col-5">
+                                <label class="form-label"><i class="fas fa-clock"></i> Hora</label>
+                                <input type="time" id="taskTime" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label"><i class="fas fa-user-tie"></i> Responsable</label>
+                            <input type="text" id="taskPerson" class="form-control" placeholder="Nombre del responsable" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label"><i class="fas fa-id-badge"></i> Cargo del responsable</label>
+                            <input type="text" id="taskPersonRole" class="form-control" placeholder="Ej: Analista, Gerente..." required>
+                        </div>
+                        <button type="submit" class="btn btn-info w-100 mt-2 fw-bold text-white rounded-pill py-2">
+                            GUARDAR TAREA
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- DASHBOARD + TAREAS PROGRAMADAS -->
+            <div class="col-lg-8">
+                <div class="row g-3 mb-4">
+                    <div class="col-md-7">
+                        <div class="card p-3 h-100 border-0 modern-round bg-dashboard">
+                            <h6 class="text-white">TOTAL DE TAREAS</h6>
+                            <div style="height: 140px;"><canvas id="taskChart"></canvas></div>
+                        </div>
+                    </div>
+                    <div class="col-md-5">
+                        <div class="card p-3 h-100 border-0 modern-round shadow-sm">
+                            <h6 class="text-white">RESUMEN DE ESTADOS</h6>
+                            <div class="d-flex flex-column gap-2">
+                                <div class="d-flex justify-content-between border-bottom border-secondary pb-1">
+                                    <span class="text-white small">Pendientes:</span>
+                                    <span id="countPend" class="text-info fw-bold">0</span>
+                                </div>
+                                <div class="d-flex justify-content-between border-bottom border-secondary pb-1">
+                                    <span class="text-white small">En Proceso:</span>
+                                    <span id="countProc" class="text-warning fw-bold">0</span>
+                                </div>
+                                <div class="d-flex justify-content-between">
+                                    <span class="text-white small">Completadas:</span>
+                                    <span id="countComp" class="text-success fw-bold">0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card border-0 modern-round shadow-lg overflow-visible">
+                    <div class="card-header bg-transparent border-bottom border-secondary py-3">
+                        <h6 class="m-0 text-white fw-bold">
+                            <i class="fas fa-list-ul me-2 text-info"></i>TAREAS PROGRAMADAS
+                        </h6>
+                    </div>
+                    <div class="table-responsive" style="overflow: visible;">
+                        <table class="table table-dark table-hover mb-0" id="taskTable">
+                            <thead>
+                                <tr class="text-white-50 small border-0">
+                                    <th class="ps-4 border-0">NOMBRE</th>
+                                    <th class="border-0">FECHA/HORA</th>
+                                    <th class="border-0">RESPONSABLE</th>
+                                    <th class="border-0">ESTADO</th>
+                                    <th class="text-center border-0">OPCIONES</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr id="emptyRow">
+                                    <td colspan="5" class="text-center py-5 text-white-50 fw-light">
+                                        No hay tareas programadas.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer-modern mt-5 border-top border-secondary">
+        <div class="container py-4">
+            <div class="row align-items-center">
+                <div class="col-md-4 text-center text-md-start mb-3 mb-md-0">
+                    <h6 class="text-white fw-bold mb-1">GESTAR <span class="text-info">G11</span></h6>
+                    <p class="text-white-50 small mb-0">© 2026 Universidad Tecnológica del Perú.<br>Todos los derechos reservados.</p>
+                </div>
+                <div class="col-md-4 text-center mb-3 mb-md-0">
+                    <div class="text-white-50 small"><i class="fas fa-envelope text-info me-2"></i><a href="mailto:gestarperu@coorp.com" class="text-white-50">gestarperu@coorp.com</a></div>
+                    <div class="text-white-50 small"><i class="fas fa-phone text-info me-2"></i>+51 987 654 321</div>
+                </div>
+                <div class="col-md-4 text-center text-md-end">
+                    <a href="#" class="social-icon" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="social-icon" title="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="#" class="social-icon" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon" title="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</div><!-- fin main -->
+
+
+<!-- ===================== MODAL EDITAR TAREA ===================== -->
+<div class="modal fade" id="editModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content modern-round shadow-lg">
+            <div class="modal-header">
+                <h5 class="modal-title text-white fw-bold">Modificar Tarea</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4">
+                <form id="editTaskForm">
+                    <div class="mb-3">
+                        <label class="form-label text-info">Nombre de la Tarea</label>
+                        <input type="text" id="editTaskTitle" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-info">Prioridad</label>
+                        <select id="editTaskPriority" class="form-select">
+                            <option value="Alta">Alta</option>
+                            <option value="Media">Media</option>
+                            <option value="Baja">Baja</option>
+                        </select>
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-7">
+                            <label class="form-label text-info">Fecha</label>
+                            <input type="date" id="editTaskDate" class="form-control" required>
+                        </div>
+                        <div class="col-5">
+                            <label class="form-label text-info">Hora</label>
+                            <input type="time" id="editTaskTime" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-info">Personal Asignado</label>
+                        <input type="text" id="editTaskPerson" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-info">Rol en la Empresa</label>
+                        <input type="text" id="editTaskPersonRole" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn btn-info w-100 mt-2 fw-bold text-white rounded-pill">
+                        GUARDAR CAMBIOS
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===================== MODAL ELIMINAR TAREA ===================== -->
+<div class="modal fade" id="deleteModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content modern-round border-0 shadow-lg">
+            <div class="modal-body text-center p-5">
+                <i class="fas fa-trash-can text-danger display-4 mb-4"></i>
+                <h6 class="text-white fw-bold mb-2">¿Desea eliminar esta tarea?</h6>
+                <div class="mb-1">
+                    <span class="text-white-50 small">Nombre: </span>
+                    <span id="deleteTaskName" class="text-info small fw-bold"></span>
+                </div>
+                <div class="mb-4">
+                    <span class="text-white-50 small">Estado: </span>
+                    <span id="deleteTaskStatus" class="small fw-bold"></span>
+                </div>
+                <div class="d-flex justify-content-center gap-2">
+                    <button class="btn btn-outline-secondary btn-sm px-4 rounded-pill text-white" data-bs-dismiss="modal">No</button>
+                    <button id="confirmDeleteBtn" class="btn btn-danger btn-sm px-4 rounded-pill">Sí, borrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===================== MODAL: PRÓXIMAMENTE ===================== -->
+<div class="modal fade" id="comingSoonModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content modern-round border-0 shadow-lg">
+            <div class="modal-body text-center p-5">
+                <i class="fas fa-rocket text-info display-4 mb-3"></i>
+                <h6 class="text-white fw-bold mb-2">Próximamente</h6>
+                <p class="text-white-50 small mb-4">
+                    El módulo <strong id="comingSoonName" class="text-info"></strong> está en desarrollo.
+                </p>
+                <button class="btn btn-info btn-sm px-4 rounded-pill text-white fw-bold" data-bs-dismiss="modal">Entendido</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
